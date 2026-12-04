@@ -96,17 +96,24 @@ const CL={
         n:["Zabeleženo, ali brojke govore drugačije od komentara.","Objašnjenje ne vraća izgubljeni minut.","Lepo objašnjeno, loše vreme.","Komentar je prihvaćen, odstupanje nije.","Reči nisu minuti."]}
 };
 
+const CL_MORE={"hard": {"y": ["Ovo pitanje stvarno ima šta da se žvaće. Odstupanje je pošteno zarađeno.", "Teško gradivo traži svoje vreme, a nisi ga uzela više nego što treba.", "Žalba ima osnov: ovde se ne prolazi jednim pogledom.", "Priznajem prigovor. Gusto je, a ti nisi pobegla.", "Kad je pitanje tvrdo, minut preko nije greh.", "Ovde bi i autor teksta zastao. Prihvaćeno.", "Nejasnoća koju si primetila bolja je od jasnoće koju bi odglumila.", "Muka je opravdana, a sat to za sada trpi.", "Zapinjanje na teškom mestu je rad, a ne bežanje."], "n": ["Teško je, kažeš. Sat kaže da je bilo i dugo.", "Težina gradiva ne objašnjava ceo ovaj minus.", "Ako je sve teško, onda ta reč više ništa ne dokazuje.", "Pitanje nije toliko mračno koliko tvoj tempo.", "Prigovor na gradivo odbijen zbog nedostatka dokaza.", "Ni Komisija ne zna sve, ali ne koristi to kao produženje roka.", "Zbunjenost je legitimna, njeno trajanje je sporno.", "Plan je ovom pitanju dao taman toliko, a ti si uzela kamatu.", "Vrtenje u krug takođe troši minute."]}, "tired": {"y": ["Umorna si, a posao ide. To se računa.", "Iscrpljenost priznata, jer je brojke ne zloupotrebljavaju.", "Pauza i umor idu zajedno, ovde nema spora.", "Držiš plan i kad ti se ne drži. Prihvaćeno.", "Umor je zapisan, kazna nije.", "Oči se bune, ali raspored za sada nema primedbu."], "n": ["Umor je stigao na vreme. Ti nisi.", "Pospanost objašnjava sporost, ali je ne briše.", "Brojač ne priznaje zevanje kao pravni osnov.", "Iscrpljena si, a zaostatak je potpuno odmoran.", "Umor je argument za razumevanje, ne za drugu satnicu.", "Telo ima pravo žalbe, ali presuda ostaje."]}, "distract": {"y": [], "n": ["Poruka je mogla da čeka. Ispit neće.", "Telefon je dobio pažnju koju pitanje nije.", "Jedan pogled na ekran, a nestane pola plana.", "Supsidijarnost ne prenosi tvoju pažnju na telefon.", "Algoritam je večeras bolji strateg od tebe.", "Razgovor je sigurno bio važan. Sat nije bio obavešten.", "Prekid je priznat kao činjenica, ne kao opravdanje.", "Neko je dobio tvoje minute, a nije prijavio ispit."]}, "needs": {"y": ["Bazične potrebe imaju prednost nad primarnim pravom EU. Prihvaćeno.", "Voda, hrana i toalet ne podležu glasanju.", "Opravdano. Ni Savet ne zaseda praznog stomaka.", "Potreba priznata bez rasprave.", "I redovni zakonodavni postupak ima pauze. Nema kazne."], "n": ["Sendvič nije međuvladina konferencija, ne mora da traje toliko.", "Kafa je bila povod, a odlaganje sadržaj.", "Potreba je prošla odavno, pauza je nastavila sama.", "Glad je opravdana, produžetak nije.", "Voda se pije brže od ovoga."]}, "easy": {"y": ["Ide glatko, i brojke se slažu.", "Lako, a potkrepljeno vremenom. Retko i uredno.", "Samopouzdanje sa pokrićem.", "Ovog puta tvrdnja i sat govore isto.", "Gradivo se predalo bez pregovora."], "n": ["Ako znaš, zašto je trajalo kao da otkrivaš?", "Lakoća je prijavljena, ali nije dokumentovana.", "Samopouzdanje je stiglo pre rezultata.", "Jednostavno pitanje, složeno kašnjenje.", "„Znam“ je tvrdnja. Minus je podatak."]}, "other": {"y": ["Uredno. Sat nema šta da doda.", "Komentar primljen, plan netaknut.", "Brojke te za sada brane same.", "Može. Dok je ovakvo vreme, govori šta hoćeš.", "Zapisnik zaključen bez primedbi.", "Nema spora tamo gde nema zaostatka."], "n": ["Zanimljiv komentar. Zaostatak je ostao isti.", "Primljeno k znanju, odbijeno kao opravdanje.", "Dok je ovo pisano, brojač nije stao.", "Argument je kratak, minus je duži.", "Zapisnik beleži reči, a sat beleži tebe.", "Lepa rečenica. Neće stati u indeks."]}};
+for(const c in CL_MORE){CL[c].y.push(...CL_MORE[c].y);CL[c].n.push(...CL_MORE[c].n)}
+const CALM=["Strah je stvaran, ali nije procena tvog znanja.", "Ovo nije za prozivku. Jedno pitanje nije ceo ispit.", "Nervoza ne briše ono što je već pređeno.", "Težak trenutak nije presuda o ishodu.", "Bez kazne. Brojač meri minute, a ne tebe.", "Plan je alat, a ne sud.", "Panika preuveličava ono što ostaje i briše ono što je urađeno.", "Ovde nema prozivke."];
+CL.stress={y:CALM,n:CALM};
+
 function localReply(c,text){
  const t=text.toLowerCase();
  let cat='other';
- if(/te[sšž]k|komplik|ne ide|nejasn|zbunjuj|zamr|mutno|zaglav|ne razum|vrtim|ne pamtim|zaboravlj|dug[oa]|puno/.test(t))cat='hard';
+ if(/pani[kc]|strah|pla[sš]im|pla[cč]em|anksio|stres|nervoz|ne mogu vi[sš]e|odusta/.test(t))cat='stress';
+ else if(/ne znam|te[sšž]k|komplik|ne ide|nejasn|zbunjuj|zamr|mutno|zaglav|ne razum|vrtim|ne pamtim|zaboravlj|dug[oa]|puno/.test(t))cat='hard';
  else if(/umor|pospan|spava|iscrp|oči|glava me/.test(t))cat='tired';
  else if(/telefon|instagram|tiktok|skrol|poruk|društven|zvao|zvala|zvonio|gledala|pričala|razgovar/.test(t))cat='distract';
  else if(/gladn|kafa|kafu|wc|toalet|jela|jesti|piti|voda|cigar|sendvič/.test(t))cat='needs';
  else if(/lak[oa]|brzo|jednostav|znam|ide mi/.test(t))cat='easy';
  const late=c.delta!=null?c.delta>1:c.drift>0.5;
  let ok;
- if(cat==='distract')ok=false;
+ if(cat==='stress')ok=true;
+ else if(cat==='distract')ok=false;
  else if(cat==='hard')ok=c.planMin>=c.avgMin*1.1||!late||(c.delta!=null&&c.delta<=3);
  else if(cat==='tired')ok=c.kind==='b'||(c.delta!=null&&c.delta<=2)||c.drift<0;
  else if(cat==='needs')ok=c.kind==='b'||!late;
@@ -114,29 +121,11 @@ function localReply(c,text){
  const pool=CL[cat][ok?'y':'n'].length?CL[cat][ok?'y':'n']:CL[cat].n;
  const used=state.cu=state.cu||[];
  let cand=pool.filter(x=>!used.includes(x));if(!cand.length)cand=pool;
- const line=cand[Math.floor(Math.random()*cand.length)];used.push(line);if(used.length>40)used.shift();
+ const line=cand[Math.floor(Math.random()*cand.length)];used.push(line);if(used.length>150)used.shift();
  let extra='';
- if(Math.random()<0.6){extra=' '+pick(c.s,ok?'p':'l',c.ai)}
+ if(cat!=='stress'&&Math.random()<0.6){extra=' '+pick(c.s,ok?'p':'l',c.ai)}
  return line+extra;
 }
-
-async function askClaude(c,text){
- try{
-  if(!(window.claude&&claude.use))return null;
-  const sample=await claude.use('sample');if(!sample)return null;
-  const recent=Object.values(state.c).map(x=>x.r).filter(Boolean).slice(-6).join(' | ');
-  const stanje=c.delta!=null?`${c.fin?'završeno':'u toku'}, trajalo ${c.act.toFixed(1)} min od planiranih ${c.planMin} min (odstupanje ${c.delta>=0?'+':''}${c.delta.toFixed(1)} min)`:`nije počela, plan ${c.planMin} min`;
-  const prompt=`Ti si strog, duhovit i pošten profesor predmeta „${c.subj}". Studentkinja se priprema za ispit i ostavila je komentar uz ${c.kind==='q'?'pitanje':'pauzu'}.
-Pitanje/pauza: ${c.title}
-Oblast: ${c.area}
-Stanje: ${stanje}. Ukupno u odnosu na plan: ${c.drift>0.5?'kasni '+c.drift.toFixed(1)+' min':c.drift<-0.5?'ispred je '+(-c.drift).toFixed(1)+' min':'na vremenu je'}. Prosečno planirano po pitanju je ${c.avgMin.toFixed(1)} min (ovo pitanje ima ${c.planMin} min, što pokazuje koliko je dugo).
-Njen komentar: „${text}“
-Zadatak: proceni da li je komentar opravdan. Uzmi u obzir dužinu pitanja prema planu, odstupanje i da li je u pitanju pauza. Ako je opravdan, gledaj joj kroz prste kratko i pošteno, bez laskanja. Ako je izgovor, isprozivaj je britko i duhovito, u filozofskom stilu predmeta i vezano za temu pitanja, bez vulgarnosti i bez pominjanja izgleda ili porodice. Pravila: srpski jezik, ženski rod za nju, 1 do 3 rečenice, ne pitaj kako je, ne daj savete ni naredbe, ne ponavljaj ranije odgovore (${recent||'nema'}). Vrati samo odgovor, bez navodnika.`;
-  const r=await sample(prompt,{modelTier:'quick',cache:false});
-  return (r&&r.text||'').trim()||null;
- }catch(e){return null}
-}
-
 
 function setK(){const k=Math.max(1,Math.min(3,window.innerWidth*0.88/900));document.documentElement.style.setProperty('--k',k.toFixed(3));document.documentElement.style.setProperty('--kb',Math.max(1,Math.min(1.8,k*0.62)).toFixed(3));try{document.body.style.paddingTop=(document.getElementById('tbar').offsetHeight+16)+'px'}catch(e){}}
 setK();window.addEventListener('resize',setK);
@@ -146,25 +135,54 @@ const NIGHT=/noć|večeras/i;
 for(const M of [SPT_MSG,PSEU_MSG]){M.GL=M.GL.filter(x=>!NIGHT.test(x));M.GP=M.GP.filter(x=>!NIGHT.test(x));M.T.forEach(t=>{t.l=t.l.filter(x=>!NIGHT.test(x));t.p=t.p.filter(x=>!NIGHT.test(x))})}
 const S={
  spt:{short:'SPT',name:'Savremena politička teorija',exam:17,examTxt:'17. 12. · 09:00',msg:SPT_MSG,q:SPT_Q,areas:SPT_CH.map(c=>[c.name,c.a,c.b]),
-  mins:{"1":[7,4,5,6,5,5,5,5,4,4,4,5,5,5,6,6,7,7,6,6,7,5,5,5,4,7,9,9,7,6,5,6,11,9,5,4,4,3,4,4,4,7,10,6,7,5,5,4,6,4,3,3,3,3,3,6,5,4,4,4,6,6,6,8,6],"2":[12,8,10,12,10,9,9,9,8,8,8,9,10,9,11,11,12,14,12,12,14,9,10,9,8,13,17,17,13,11,8,12,20,18,9,7,7,6,8,7,7,13,18,12,14,9,9,7,11,7,6,6,6,6,6,11,8,8,8,8,11,11,11,14,11],"3":[4,2,3,4,3,3,3,3,2,2,3,3,3,3,4,4,4,4,4,4,4,3,3,3,3,4,5,5,4,3,3,4,6,6,3,2,2,2,3,2,2,4,6,4,4,3,3,2,4,2,2,2,2,2,2,4,3,2,3,3,3,4,4,4,3]},
-  budget:{1:{3:75,4:90,5:100,6:89},2:{7:95,8:90,9:95,10:95,11:95,12:100,13:93},3:{14:75,15:75,16:62}}},
+  mins:{"1":[7,4,5,6,5,5,5,5,4,4,4,5,5,5,6,6,7,7,6,6,7,5,5,5,4,7,9,9,7,6,5,6,11,9,5,4,4,3,4,4,4,7,10,6,7,5,5,4,6,4,3,3,3,3,3,6,5,4,4,4,6,6,6,8,6],"2":[12,8,10,12,10,9,9,9,8,8,8,9,10,9,11,11,12,14,12,12,14,9,10,9,8,13,17,17,13,11,8,12,20,18,9,7,7,6,8,7,7,13,18,12,14,9,9,7,11,7,6,6,6,6,6,11,8,8,8,8,11,11,11,14,11],"3":[4,2,3,4,3,3,3,3,2,2,3,3,3,3,4,4,4,4,4,4,4,3,3,3,3,4,5,5,4,3,3,4,6,6,3,2,2,2,3,2,2,4,6,4,4,3,3,2,4,2,2,2,2,2,2,4,3,2,3,3,3,4,4,4,3]}},
  pseu:{short:'PSEU',name:'Politički sistem Evropske unije',exam:21,examTxt:'21. 12. · 10:00',msg:PSEU_MSG,q:[],areas:[],
-  mins:{"1":[6,4,5,5,5,5,5,4,5,6,5,6,6,5,4,5,6,5,6,5,6,5,6,5,6,5,4,5,5,6,5,7,6,4,5,4,6,5,5,5,5,5,5,4,6,5,5,4,4,3,4,5,4,4,5,5,4,5,5,5,4,6,6,6,5,5,5,4,4,7,6,6,4,5,4,7,5,6,8,8,5,7,7,6,6,4,6,6,6,7,6,7,5,5,5,7,5,7,5,6,5,5,6,5,9],"2":[12,8,10,10,9,10,10,8,9,12,9,12,11,9,8,10,11,10,11,9,11,9,10,9,11,10,8,9,9,11,10,12,12,8,9,7,11,10,10,8,9,9,10,8,10,9,9,8,7,6,8,10,8,7,10,10,7,9,9,9,8,12,11,10,9,10,9,8,8,12,11,11,8,9,7,12,9,12,15,16,10,12,12,10,11,7,12,12,12,13,12,13,10,10,9,12,10,13,9,11,9,10,11,10,17],"3":[4,2,3,3,3,3,3,2,3,4,3,4,4,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,3,3,2,3,3,3,3,3,3,3,2,3,3,3,3,2,2,3,3,3,2,3,3,2,3,3,3,2,4,4,3,3,3,3,3,3,4,4,4,2,3,2,4,3,4,5,5,3,4,4,3,4,2,4,4,4,4,4,4,3,3,3,4,3,4,3,4,3,3,3,3,5]},
-  budget:{1:{3:70,4:90,5:100,6:100,7:100,8:99},2:{9:90,10:90,11:90,12:105,13:105,14:110,15:110,16:90,17:70,18:188},3:{19:175,20:160}}}};
+  mins:{"1":[6,4,5,5,5,5,5,4,5,6,5,6,6,5,4,5,6,5,6,5,6,5,6,5,6,5,4,5,5,6,5,7,6,4,5,4,6,5,5,5,5,5,5,4,6,5,5,4,4,3,4,5,4,4,5,5,4,5,5,5,4,6,6,6,5,5,5,4,4,7,6,6,4,5,4,7,5,6,8,8,5,7,7,6,6,4,6,6,6,7,6,7,5,5,5,7,5,7,5,6,5,5,6,5,9],"2":[12,8,10,10,9,10,10,8,9,12,9,12,11,9,8,10,11,10,11,9,11,9,10,9,11,10,8,9,9,11,10,12,12,8,9,7,11,10,10,8,9,9,10,8,10,9,9,8,7,6,8,10,8,7,10,10,7,9,9,9,8,12,11,10,9,10,9,8,8,12,11,11,8,9,7,12,9,12,15,16,10,12,12,10,11,7,12,12,12,13,12,13,10,10,9,12,10,13,9,11,9,10,11,10,17],"3":[4,2,3,3,3,3,3,2,3,4,3,4,4,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,3,3,2,3,3,3,3,3,3,3,2,3,3,3,3,2,2,3,3,3,2,3,3,2,3,3,3,2,4,4,3,3,3,3,3,3,4,4,4,2,3,2,4,3,4,5,5,3,4,4,3,4,2,4,4,4,4,4,4,3,3,3,4,3,4,3,4,3,3,3,3,5]}}};
 AREAS.forEach(a=>{S.pseu.areas.push([a[0].replace(/^\d+\.\s*/,''),parseInt(a[1][0]),parseInt(a[1][a[1].length-1])]);a[1].forEach(q=>S.pseu.q.push(q.replace(/^\d+\.\s*/,'')))});
 [39,42,64].forEach(n=>{if(S.spt.q.length)S.spt.q[n-1]={"39": "Grupno-diferencirana prava: liberalni kulturalizam i granice autonomije", "42": "Modeli multikulturalizma: slučaj imigrantskih grupa", "64": "Postdemokratija kao pojmovni otklon od realne demokratije"}[n]});
 const ONLY='pseu',CMT='cmt_pseu';delete S[ONLY==='spt'?'pseu':'spt'];
 const PN={1:'1. čitanje · upoznavanje',2:'2. čitanje · temeljno',3:'3. čitanje · ponavljanje'};
 const aiOf=(s,n)=>S[s].areas.findIndex(a=>n>=a[1]&&n<=a[2]);
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-// podela pitanja po danima prema dnevnim budžetima (u minutima)
+// raspored po tematskim celinama: [dan, čitanje, prvo pitanje, poslednje pitanje, celina]
+const PLAN={
+ spt:[
+  [4,1,1,17,'Sloboda, utilitarizam, pravda i jednakost'],
+  [5,1,18,34,'Komunitarizam, liberalizam, nacija i građanstvo'],
+  [6,1,35,49,'Multikulturalizam, rod i etika brige'],
+  [7,1,50,65,'Demokratija: od Šmita i Marksa do postdemokratije'],
+  [8,2,1,12,'Sloboda i utilitarizam'],
+  [9,2,13,21,'Liberalna pravda, država blagostanja i komunitarizam'],
+  [10,2,22,28,'Politički liberalizam i nacionalizam'],
+  [11,2,29,34,'Građanstvo, republikanizam i vrline'],
+  [12,2,35,42,'Kosmopolitizam i multikulturalizam'],
+  [13,2,43,49,'Rod i etika brige'],
+  [14,2,50,65,'Demokratija i postdemokratija'],
+  [15,3,1,34,'Sloboda, pravda, liberalizam i građanstvo'],
+  [16,3,35,65,'Razlike, rod i demokratija']],
+ pseu:[
+  [4,1,1,21,'Temelji: sistem, ugovori, nadležnosti, teorije i kriza'],
+  [5,1,22,40,'Podela vlasti i političke institucije'],
+  [6,1,41,68,'Sud, ECB, ostala tela i komunitarni metod'],
+  [7,1,69,85,'Međuvladin metod, otvorena koordinacija i krize'],
+  [8,1,86,105,'Javnost, stranke, interesne grupe i demokratija'],
+  [9,2,1,10,'Politički sistem, evolucija, država i ugovori'],
+  [10,2,11,21,'Nadležnosti, teorije integracije i kriza'],
+  [11,2,22,30,'Podela vlasti, Evropski savet i Savet ministara'],
+  [12,2,31,40,'Komisija i Evropski parlament'],
+  [13,2,41,52,'Sud pravde, ECB, nepolitička tela i modeli upravljanja'],
+  [14,2,53,60,'Komunitarni metod: zakonodavna i izvršna vlast'],
+  [15,2,61,68,'Komunitarni metod: Sud i konstitucionalizacija'],
+  [16,2,69,78,'Međuvladin i otvoreni metod koordinacije'],
+  [17,2,79,85,'Upravljanje krizom'],
+  [18,2,86,105,'Javnost, stranke, interesne grupe i demokratija'],
+  [19,3,1,52,'Sistem, integracija i institucije'],
+  [20,3,53,105,'Politički proces, kriza i demokratija']]};
 const TASKS=[];
-for(const s in S)for(const p of [1,2,3]){const m=S[s].mins[p],B=S[s].budget[p],days=Object.keys(B).map(Number),tot=m.reduce((a,b)=>a+b,0),bt=days.reduce((a,d)=>a+B[d],0);
- let cum=0,acc=0,i=0;const lim=days.map(d=>(acc+=B[d])*tot/bt),list=days.map(()=>[]);
- m.forEach((x,k)=>{while(i<days.length-1&&cum+x/2>lim[i])i++;list[i].push(k+1);cum+=x});
- days.forEach((d,j)=>{if(list[j].length)TASKS.push({s,p,d,a:list[j][0],b:list[j][list[j].length-1]})})}
+for(const s in S)PLAN[s].forEach(([d,p,a,b,name])=>TASKS.push({s,p,d,a,b,name}));
 TASKS.sort((x,y)=>x.d-y.d||(x.s===y.s?x.p-y.p:x.s==='spt'?-1:1));
-const DAYS=range(3,S[ONLY].exam);
+const START=4;
+const DAYS=range(START,S[ONLY].exam);
 
 const KEY='uporedo_spt_pseu_v1';
 const fresh=()=>({t:{},c:{},b:{},red:{spt:{},pseu:{}},rz:{spt:{},pseu:{}},used:{},cu:[],pl:[],cmt:null,view:'today',day:null,sub:'spt',pass:1,open:{}});
@@ -180,7 +198,7 @@ const esc=x=>String(x||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(
 // do 4 ujutru računa se prethodni dan
 const studyDate=ms=>{const d=new Date((ms||Date.now())-4*3600000);return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const diff=d=>Math.round((new Date(2026,11,d)-studyDate())/86400000);
-const today=()=>Math.min(S[ONLY].exam,Math.max(3,3-diff(3)));
+const today=()=>Math.min(S[ONLY].exam,Math.max(START,START-diff(START)));
 const wd=d=>['nedelja','ponedeljak','utorak','sreda','četvrtak','petak','subota'][new Date(2026,11,d).getDay()];
 
 const id=(s,p,n)=>s+'-'+p+'-'+n;
@@ -236,18 +254,18 @@ function qRow(s,p,n){const k=id(s,p,n),t=state.t[k]||{},c=state.c[k]||{};
 function bRow(k){const t=state.b[k]||{};return `<div class="row brk ${t.e?'fin':t.s?'run':''}"><div class="body"><div class="qt">☕ Pauza ${PAUSE} min</div><div class="meta">${timeLine('b',k)}</div>${editor('b',k)}</div>${controls('b',k,'Počni')}</div>`}
 function taskCard(t,pre){const key=pre+id(t.s,t.p,t.d),c=cnt(t),total=t.b-t.a+1,open=!!state.open[key],br=breaksOf(t);let body='';
  if(open){let last=-1;for(let n=t.a;n<=t.b;n++){const ai=aiOf(t.s,n);if(ai!==last){body+=`<div class="area">${S[t.s].areas[ai][0]}</div>`;last=ai}body+=qRow(t.s,t.p,n);if(br[n])body+=bRow(id(t.s,t.p,n))}}
- return `<section class="card ${t.s} ${c===total?'full':''}"><button class="head" onclick="openCard('${key}')"><span><b class="tag">${S[t.s].short}</b> ${PN[t.p]}<small>${pre==='today'?'':t.d+'. 12. · '}pitanja ${t.a}–${t.b}</small></span><span class="r">${c} / ${total} ${open?'▾':'▸'}<small>${hm(mins(t))}${pauseMin(t)?' + '+hm(pauseMin(t))+' pauza':''}</small></span></button><div class="bar"><i style="width:${c/total*100}%"></i></div>${body}</section>`}
+ return `<section class="card ${t.s} ${c===total?'full':''}"><button class="head" onclick="openCard('${key}')"><span><b class="tag">${S[t.s].short}</b> ${PN[t.p]}<small>${t.name}</small><small>${pre==='today'?'':t.d+'. 12. · '}pitanja ${t.a}–${t.b}</small></span><span class="r">${c} / ${total} ${open?'▾':'▸'}<small>${hm(mins(t))}${pauseMin(t)?' + '+hm(pauseMin(t))+' pauza':''}</small></span></button><div class="bar"><i style="width:${c/total*100}%"></i></div>${body}</section>`}
 function openCard(k){state.open[k]=!state.open[k];save();render()}
 function go(o){Object.assign(state,o);edit='';save();render()}
 const sum=(a,f)=>a.reduce((x,t)=>x+f(t),0);
-function vToday(){const d=state.day||today(),list=TASKS.filter(t=>t.d===d),back=TASKS.filter(t=>t.d<today()&&cnt(t)<t.b-t.a+1);
- let h=`<div class="nav"><button class="btn" onclick="go({day:${Math.max(3,d-1)}})">‹</button><h2>${wd(d)}, ${d}. 12.${d===today()?' · danas':''}</h2><button class="btn" onclick="go({day:${Math.min(S[ONLY].exam,d+1)}})">›</button></div>`;
+function vToday(){const d=Math.min(S[ONLY].exam,Math.max(START,state.day||today())),list=TASKS.filter(t=>t.d===d),back=TASKS.filter(t=>t.d<today()&&cnt(t)<t.b-t.a+1);
+ let h=`<div class="nav"><button class="btn" onclick="go({day:${Math.max(START,d-1)}})">‹</button><h2>${wd(d)}, ${d}. 12.${d===today()?' · danas':''}</h2><button class="btn" onclick="go({day:${Math.min(S[ONLY].exam,d+1)}})">›</button></div>`;
  const ex=Object.values(S).filter(s=>s.exam===d);ex.forEach(s=>h+=`<div class="exam">Ispit: ${s.name}</div>`);
  if(list.length)h+=`<p class="sum">Plan: <b>${hm(sum(list,mins))}</b> učenja + ${hm(sum(list,pauseMin))} pauza · preostalo ${hm(sum(list,leftMin))}</p>`;
  h+=list.map(t=>taskCard(t,'today')).join('')||(ex.length?'':'<p class="sum">Nema planiranih pitanja.</p>');
  if(d===today()&&back.length)h+=`<h3 class="neg">Zaostatak: ${sum(back,t=>t.b-t.a+1-cnt(t))} pitanja · ${hm(sum(back,leftMin))}</h3>`+back.map(t=>taskCard(t,'back')).join('');
  return h}
-function vPlan(){const cell=d=>S[ONLY].exam===d?'<b>ISPIT '+S[ONLY].examTxt.split('· ')[1]+'</b>':TASKS.filter(t=>t.d===d).map(t=>`<div class="${cnt(t)===t.b-t.a+1?'ok':''}"><b>${t.p}. čitanje</b> · pitanja ${t.a}–${t.b}<small>${cnt(t)}/${t.b-t.a+1}</small></div>`).join('')||'—';
+function vPlan(){const cell=d=>S[ONLY].exam===d?'<b>ISPIT '+S[ONLY].examTxt.split('· ')[1]+'</b>':TASKS.filter(t=>t.d===d).map(t=>`<div class="${cnt(t)===t.b-t.a+1?'ok':''}"><b>${t.p}. čitanje</b> · pitanja ${t.a}–${t.b}<small>${t.name}</small><small>${cnt(t)}/${t.b-t.a+1}</small></div>`).join('')||'—';
  return `<div class="tw"><table><tr><th>Dan</th><th>Gradivo</th><th>Vreme</th></tr>${DAYS.map(d=>{const l=TASKS.filter(t=>t.d===d);return `<tr class="${d===today()?'now':''}" onclick="go({view:'today',day:${d}})"><td><b>${d}. 12.</b><small>${wd(d).slice(0,3)}</small></td><td>${cell(d)}</td><td>${l.length?hm(sum(l,mins))+`<small>+ ${hm(sum(l,pauseMin))} pauza</small>`:'—'}</td></tr>`}).join('')}</table></div><p class="sum">Ukupno učenja: ${hm(sum(TASKS,mins))}</p>`}
 function vSub(s){const p=state.pass,l=TASKS.filter(t=>t.s===s&&t.p===p);
  return `<h2>${S[s].name}</h2><p class="sum">Ispit ${S[s].examTxt}</p><div class="tabs small">${[1,2,3].map(i=>`<button class="${p===i?'on':''}" onclick="go({pass:${i}})">${PN[i]}</button>`).join('')}</div><p class="sum">${sum(l,cnt)} / ${S[s].q.length} pitanja · ukupno ${hm(sum(l,mins))}</p>`+l.map(t=>taskCard(t,'sub')).join('')}
@@ -278,8 +296,8 @@ function resetAll(){const b=document.getElementById('rst');if(Date.now()-armed>4
 function draft(k,v){state.c[k]=state.c[k]||{};state.c[k].t=v;save()}
 function cmCtx(k){const x=parse(k),s=S[x.s],ai=aiOf(x.s,x.n),t=state.t[k],a=t&&t.s?span(t)/60000:null,planMin=s.mins[x.p][x.n-1];
  return {kind:'q',s:x.s,subj:s.name,title:s.q[x.n-1],area:s.areas[ai][0],ai,planMin,act:a,fin:!!(t&&t.e),delta:a==null?null:a-planMin,drift:drift()/60000,avgMin:s.mins[x.p].reduce((p,q)=>p+q,0)/s.q.length}}
-async function sendCm(k){const i=document.getElementById('cm_'+k);if(!i||!i.value.trim())return;const text=i.value.trim();draft(k,text);
- const c=cmCtx(k);const r=await askClaude(c,text)||localReply(c,text);state.c[k].r=r;save();const o=document.getElementById('cr_'+k);if(o)o.textContent=r}
+function sendCm(k){const i=document.getElementById('cm_'+k);if(!i||!i.value.trim())return;const text=i.value.trim();draft(k,text);
+ const c=cmCtx(k);const r=localReply(c,text);state.c[k].r=r;save();const o=document.getElementById('cr_'+k);if(o)o.textContent=r}
 function fit(){setK();document.body.style.paddingTop=(document.getElementById('tbar').offsetHeight+16)+'px'}
 window.addEventListener('resize',fit);render();fit();setInterval(()=>{tick();document.body.style.paddingTop=(document.getElementById('tbar').offsetHeight+16)+'px'},1000);
 
